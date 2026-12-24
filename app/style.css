@@ -10,7 +10,7 @@ a { color: inherit; text-underline-offset: 3px }
 :focus-visible { outline: 3px solid var(--red); outline-offset: 2px }
 
 header { display: flex; align-items: center; gap: 28px; padding: 12px 32px; min-height: 60px }
-h1 { font-size: 21px; font-weight: 800; letter-spacing: -.01em }
+h1 { display: flex; align-items: center; gap: 11px; font-size: 21px; font-weight: 800; letter-spacing: -.01em }
 nav { display: flex; gap: 4px }
 nav a, .how { padding: 9px 14px; border-radius: 6px; text-decoration: none; font-weight: 600 }
 nav a:hover, .how:hover { background: #cddcd8 }

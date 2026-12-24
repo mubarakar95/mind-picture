@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/figures/cover.png" alt="Mind Picture. Four real brain recordings, read as the letters O, P, E and N." width="100%"></p>
+<p align="center"><img src="docs/figures/cover.png" alt="Mind Picture logo and name. Four real brain recordings, read as the letters O, P, E and N." width="100%"></p>
 
 <p align="center">
   <a href="https://github.com/mubarakar95/mind-picture/actions/workflows/ci.yml"><img src="https://github.com/mubarakar95/mind-picture/actions/workflows/ci.yml/badge.svg" alt="Checks"></a>

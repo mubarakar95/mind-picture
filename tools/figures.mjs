@@ -12,7 +12,7 @@ const key = (c) => KEYSET.indexOf(c), figs = {};
 { // cover: four real recordings that were read as O, P, E, N
   let b = ""; for (let x = 0; x <= 1600; x += 32) b += L(x, 0, x, 420, "#e3ecea"); for (let y = 4; y <= 420; y += 32) b += L(0, y, 1600, y, "#e3ecea");
   [..."open"].forEach((c, i) => { const got = KEYSET[best(scores(recording(all, key(c), 0), 2, filters))]; b += traces(key(c), 0, 20 + i * 396, 176, 366, 226, 125, 330) + stamp(20 + i * 396 + 366 - 52, 263, 52, got.toUpperCase(), got === c ? INK : RED); });
-  figs.cover = svg(1600, 420, `${b}<rect x="0" y="0" width="1600" height="150" fill="${PAPER}"/>${T(40, 82, "Mind Picture", { s: 70, w: 800 })}${T(42, 126, "Reading what someone is looking at from recorded brain signals, in your browser", { s: 28, c: SOFT })}`);
+  figs.cover = svg(1600, 420, `${b}<rect x="0" y="0" width="1600" height="150" fill="${PAPER}"/><svg x="38" y="22" width="112" height="112" viewBox="0 0 512 512">${readFileSync("app/logo.svg", "utf8").replace(/^<svg[^>]*>|<\/svg>\s*$/g, "")}</svg>${T(178, 80, "Mind Picture", { s: 66, w: 800 })}${T(180, 122, "Reading what someone is looking at from recorded brain signals, in your browser", { s: 28, c: SOFT })}`);
 }
 { // figure 1: one real recording, start to finish
   const rec = recording(all, key("m"), 0), s = [...scores(rec, 2, filters)], top = Math.max(...s), low = Math.min(...s), used = {}, marks = [], text = "open my mail please"; let rawText = "";
