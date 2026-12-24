@@ -1,0 +1,25 @@
+name: checks
+on: [push, pull_request]
+permissions: { contents: read }
+jobs:
+  results:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - name: Score all 1,200 recordings again
+        run: |
+          pids=""; for p in 1 8 15 22 29; do node tools/measure.mjs $p & pids="$pids $!"; done; for i in $pids; do wait $i; done
+          node tools/words_test.mjs && node tools/results.mjs
+      - name: The numbers must match the ones in the README and on the page
+        run: git diff --exit-code -- app/data/results.json results/words.json
+  page:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 24 }
+      - run: node tools/check.mjs

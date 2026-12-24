@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Mind Picture: type by looking</title>
+<meta name="description" content="Real brain recordings, read live in your browser: type a sentence, use a computer, and guess a picture.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d3138'/%3E%3Cpath d='M3 17h6l3-9 5 17 4-12 2 4h6' fill='none' stroke='%23fff' stroke-width='2.4' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+<header>
+  <h1>Mind Picture</h1>
+  <nav aria-label="Parts of the demo"><a href="#type">Type</a><a href="#move">Computer</a><a href="#picture">Pictures</a></nav>
+  <a class="how" href="#how">How well it works</a>
+</header>
+<main>
+  <section class="paper" aria-label="Brain signals">
+    <div class="bar"><p id="status" role="status">Loading the recordings…</p><p class="note">Real recordings, replayed. Nobody is connected.</p></div>
+    <canvas id="strip" aria-hidden="true"></canvas>
+  </section>
+
+  <section id="stage-type" class="stage">
+    <div class="said">
+      <h2 id="text" aria-live="polite"></h2>
+      <p class="rawline"><span>Without word help</span><samp id="raw"></samp></p>
+      <div class="words" id="words" role="group" aria-label="Suggested words"></div>
+      <div class="acts"><button class="go" id="auto">Type a sentence for me</button><button id="wipe">Clear</button></div>
+    </div>
+    <div class="keys" id="keys" role="group" aria-label="Keys to look at"></div>
+  </section>
+
+  <section id="stage-move" class="stage" hidden>
+    <div class="screen" id="screen" aria-label="A small pretend computer"></div>
+    <div class="side">
+      <p class="goal"><b>Try this:</b> tell Sara yes to dinner.</p>
+      <div class="keys eight" id="commands" role="group" aria-label="Commands to look at"></div>
+      <div class="acts"><button class="go" id="autoMove">Do it for me</button><button id="again">Start over</button></div>
+    </div>
+  </section>
+
+  <section id="stage-picture" class="stage" hidden>
+    <div class="guess">
+      <div class="pair"><figure><div class="photo big" id="seen"></div><figcaption id="seenName">What they saw</figcaption></figure><figure><div class="photo big" id="top"></div><figcaption id="topName">Best guess</figcaption></figure></div>
+      <ol class="five" id="five" aria-label="Five best guesses"></ol>
+      <div class="acts"><button class="go" id="pick">Pick one for me</button></div>
+      <div class="views" id="views" role="group" aria-label="How many times they saw the picture"></div>
+    </div>
+    <div class="wall" id="wall" role="group" aria-label="200 pictures. Choose what the person was looking at."></div>
+  </section>
+
+  <form class="set" id="set" onsubmit="return false">
+    <label>Whose signals<select id="who"></select></label>
+    <fieldset><legend>Time looking at each key</legend><label><input type="radio" name="secs" value="1">1 s</label><label><input type="radio" name="secs" value="2" checked>2 s</label><label><input type="radio" name="secs" value="3">3 s</label></fieldset>
+    <fieldset><legend>Playback</legend><label><input type="radio" name="pace" value="1" checked>Real speed</label><label><input type="radio" name="pace" value="4">4 times faster</label></fieldset>
+  </form>
+</main>
+
+<section class="about" id="how">
+  <h2>How well it works</h2>
+  <div class="cols">
+    <div>
+      <table><caption>Average of five people. The AI was never trained on any of them.</caption><thead><tr><th scope="col">Time per key</th><th scope="col">Right key, of 40</th><th scope="col">Right command, of 8</th></tr></thead><tbody id="table"></tbody></table>
+      <p id="wordfact"></p>
+      <p id="picfact"></p>
+    </div>
+    <div>
+      <h3>How it reads a key</h3>
+      <p>Each key flickered at its own speed on the original screen. The signal at the back of the head follows the key being looked at. Your browser compares the recording with all 40 speeds, and keys rise as they match better. Nothing flickers on this page.</p>
+      <h3>What it can't do</h3>
+      <ul>
+        <li>It doesn't read thoughts. The person has to look at a key or a picture.</li>
+        <li>It was recorded in a lab with a full cap of sensors. A cheap headset would do worse.</li>
+        <li>You are choosing the key. The demo then finds a recording of someone looking at that spot.</li>
+        <li>The pictures come from one person, and the AI learned from that person first.</li>
+      </ul>
+      <h3>If you build the real thing</h3>
+      <p>Flickering screens can trigger seizures in some people. A live version needs a warning first and a quick way to stop.</p>
+    </div>
+  </div>
+  <p class="src">Typing recordings: <a href="https://zenodo.org/records/14865172">Wang and others, 2017</a>, CC BY 4.0, cut to nine sensors and rescaled. Letters and commands were assigned to the 40 targets for this demo. Picture recordings: <a href="https://doi.org/10.1016/j.neuroimage.2022.119754">Gifford and others, 2022</a>, CC BY 4.0, averaged. Font: Atkinson Hyperlegible Next.</p>
+</section>
+<script type="module" src="main.js"></script>
+</html>

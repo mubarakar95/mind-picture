@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+title: "Mind Picture: reading what someone is looking at from recorded brain signals, in the browser"
+message: "If you use this work, please cite it and the two datasets it depends on."
+type: software
+authors:
+  - family-names: Abdul Rahim
+    given-names: Mubarak
+license: MIT
+date-released: 2026-12-24
+repository-code: "https://github.com/mubarakar95/mind-picture"

@@ -1,0 +1,26 @@
+{
+ "normal, one at a time": [
+  0.295,
+  0.635
+ ],
+ "normal, all together": [
+  0.41,
+  0.735
+ ],
+ "before the picture appears, one at a time": [
+  0.005,
+  0.02
+ ],
+ "before the picture appears, all together": [
+  0.005,
+  0.02
+ ],
+ "trained on mixed-up pictures, one at a time": [
+  0.005,
+  0.025
+ ],
+ "trained on mixed-up pictures, all together": [
+  0.0,
+  0.025
+ ]
+}
